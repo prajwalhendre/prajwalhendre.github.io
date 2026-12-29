@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prajwal Car Warmup</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; margin: 0; padding: 24px; text-align: center; }
+  h1 { font-size: 20px; font-weight: 600; }
+  #value { font-size: 28px; word-break: break-all; margin: 24px 0; padding: 16px; border: 1px solid #ccc; border-radius: 8px; }
+  button { font-size: 22px; padding: 14px 36px; border-radius: 8px; border: 0; background: #111; color: #fff; }
+  #status { margin-top: 16px; font-size: 16px; color: #444; }
+</style>
+</head>
+<body>
+<h1 id="label">Your code</h1>
+<div id="value">...</div>
+<button id="copy" type="button">Copy</button>
+<div id="status"></div>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var code = params.get("code");
+  var error = params.get("error");
+  var value = code || error || "";
+  var el = document.getElementById("value");
+  if (error) { document.getElementById("label").textContent = "Error"; }
+  el.textContent = value || "No code found in this page address.";
+  document.getElementById("copy").addEventListener("click", function () {
+    var status = document.getElementById("status");
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = value; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); status.textContent = "Copied. Paste it in the chat."; }
+      catch (e) { status.textContent = "Copy failed. Press and hold the code to copy it."; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(function () { status.textContent = "Copied. Paste it in the chat."; }, fallback);
+    } else { fallback(); }
+  });
+})();
+</script>
+</body>
+</html>
